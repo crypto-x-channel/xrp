@@ -27,12 +27,13 @@ th{font-size:14px;color:var(--sub);font-weight:400;text-align:right;padding:4px 
 td{padding:11px 6px;border-top:1px solid var(--line);text-align:right;font-weight:700;white-space:nowrap}td:first-child{text-align:left;font-weight:400}
 .up td:last-child{color:var(--up)}.dn td:last-child{color:var(--dn)}.eq{background:#2a241f}
 .note{border-left:5px solid var(--or);padding-left:12px}
+@media(max-width:400px){td,th{padding-left:3px;padding-right:3px}td{font-size:16px}}
 </style>
 </head>
 <body>
 <main>
 <div class="k">クリプトXチャンネル</div>
-<h1>あなたのXRP、いくらになる？<br>枚数の計算ページ</h1>
+<h1>あなたのXRP、<br>いくらになる？<br>枚数の計算ページ</h1>
 <p class="s">仮の値段で計算しただけのページです。値段の予想ではありません。入力した数字は、どこにも送られず、保存もされません。</p>
 
 <section>
@@ -69,12 +70,12 @@ td{padding:11px 6px;border-top:1px solid var(--line);text-align:right;font-weigh
 <p class="note s">仮想通貨の値段は、大きく下がることがあります。このページは情報提供が目的で、売買をすすめるものではありません。税金と手数料は計算に入っていません。</p>
 </main>
 <script>
-const $=i=>document.getElementById(i),num=s=>{const v=parseFloat(String(s).replace(/[０-９．]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[,，\s円枚万]/g,''));return isFinite(v)&&v>0&&v<1e12?v:0};
+const $=i=>document.getElementById(i),num=(s,u=1)=>{const t=String(s).replace(/[０-９．]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[,，、\s円枚]/g,'');const m=t.match(/^(?:([\d.]+)億)?(?:([\d.]+)万)?([\d.]+)?$/);if(!m||!t)return 0;const v=(+m[1]||0)*1e8+(+m[2]||0)*1e4+(+m[3]||0)*(m[1]||m[2]?1:u);return isFinite(v)&&v>0&&v<1e12?v:0};
 const f=(v,d=0)=>v.toLocaleString('ja-JP',{maximumFractionDigits:d});
 function yen(v){if(!v)return'—';if(v>=1e8){const o=Math.floor(v/1e8),m=Math.round(v%1e8/1e4);return m===1e4?`約${f(o+1)}億円`:`約${f(o)}億${m?f(m)+'万':''}円`}return v>=1e4?`約${f(v/1e4,v<1e5?1:0)}万円`:`約${f(v)}円`}
-const R=[['5倍に上がったら',5],['2倍に上がったら',2],['今のまま',1],['半分に下がったら',.5],['5分の1に下がったら',.2]],C=[['1,000枚',1000],['5,000枚',5000],['1万枚',10000]];
+const R=[['5倍になる',5],['2倍になる',2],['今のまま',1],['半分になる',.5],['5分の1になる',.2]],C=[['1,000枚',1000],['5,000枚',5000],['1万枚',10000]];
 $('cn').innerHTML=C.map(([a,b])=>`<button type="button" data-n="${b}">${a}</button>`).join('');
-function go(){const n=num($('n').value),p=num($('p').value),q=num($('q').value),g=num($('g').value)*1e4;
+function go(){const n=num($('n').value),p=num($('p').value),q=num($('q').value),g=num($('g').value,1e4);
  $('nm').textContent=n?'':'枚数を数字で入れてください';
  document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.n===n));
  $('v').textContent=yen(n*p);$('h').textContent=n?f(n,2)+'枚で':'—';
